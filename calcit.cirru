@@ -108,7 +108,7 @@
                 comp-controls cursor states state viewport
                 comp-funcs cursor state
           :examples $ []
-          :schema $ quote $ Fn (Map Tag V) (-> phlox.schema/PhloxElement) (:generics V) (:features :io :js-ffi :state)
+          :schema $ quote $ Fn (Map Tag V) (-> phlox.schema/PhloxElement) (:generics V) (:features :io :js-ffi :state) (:open :decode)
         'comp-controls $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defcomp comp-controls (cursor states state viewport)
             let
@@ -317,7 +317,7 @@
                 _ $ do (eprintln "|unknown op" op) &unit
               raise "|Expected an Enum operation"
           :examples $ []
-          :schema $ quote $ Fn Dynamic (-> Unit) (:features :io :js-ffi :state)
+          :schema $ quote $ Fn Dynamic (-> Unit) (:features :io :js-ffi :state) (:open :decode)
         'global-fonts $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn global-fonts ()
             js-cast
@@ -352,7 +352,7 @@
           :schema $ quote $ Fn browser/EventHost (-> Unit) (:features :js-ffi :state)
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
-            if (nil? build-errors)
+            if (js-nullish? build-errors)
               do (println "|Code updated.") (clear-phlox-caches!) (remove-watch! *store :change)
                 add-watch! *store :change $ fn (s p) (render-app!)
                 render! (comp-container @*store) dispatch! $ {} $ :swap? true

@@ -1,9 +1,10 @@
 
-{} (:calcit-version |0.46.0)
+{} (:calcit-version |0.53.0)
   :version |0.1.2
-  :dependencies $ {} (|Memkits/calc-dsl |0.1.6)
-    |Phlox-GL/phlox |0.13.1
-    |Respo/respo-ui.calcit |0.16.6
-    |Respo/respo.calcit |0.20.0
-    |calcit-lang/js-ffi |0.2.26
-    |mvc-works/pointed-prompt |0.0.34
+  :dependencies $ {} (|Memkits/calc-dsl |0.1.8)
+    |Phlox-GL/phlox |0.13.4
+    |Respo/reel.calcit |0.11.16
+    |Respo/respo-ui.calcit |0.16.11
+    |Respo/respo.calcit |0.20.5
+    |calcit-lang/js-ffi |0.2.31
+    |mvc-works/pointed-prompt |0.0.38
