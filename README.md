@@ -2,6 +2,10 @@
 Axis, for displaying curves
 ----
 
+### 0.60.1 使用者影响
+
+使用正式 Calcit 和 JS runtime 0.60.1，重新安装依赖并构建；公式、存档格式和页面行为保持不变。完整定义检查、strict、5 项原有测试和 Vite 构建已通过。
+
 ### 0.53.0 使用者影响
 
 使用正式 Calcit 和 JS runtime 0.53.0，重新安装依赖并构建。公式和存档格式保持；Calc DSL 使用正式 Git 版本 0.1.8。页面显示仍受下述 Phlox 可见性问题影响。
