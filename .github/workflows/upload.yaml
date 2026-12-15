@@ -43,9 +43,7 @@ jobs:
     - name: Resolve immutable dependencies
       run: |
         set -euo pipefail
-        # phlox@0.13.10 pins js-ffi@0.2.44 while respo/calc-dsl pin js-ffi@0.2.45;
-        # caps resolves highest SemVer (0.2.45) and caps verify --toolchain still enforces toolchain alignment.
-        caps --ci
+        caps --strict --ci
         yarn install --immutable
         caps verify --toolchain
 
