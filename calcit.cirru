@@ -120,13 +120,13 @@
                 comp-drag-point (>> states :position)
                   {} (:position position-list) (:unit 1) (:title |[0,0])
                     :on-change $ fn (p d!)
-                      hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :position p
                       , &unit
                 comp-drag-point (>> states :edge)
                   {} (:position edge-list) (:unit 1) (:title |edge)
                     :on-change $ fn (p d!)
-                      hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :edge p
                       , &unit
                 comp-slider-point (>> states :x0)
@@ -139,7 +139,7 @@
                         .unwrap $ last edge-list
                       add-path $ [] 10 20
                     :on-change $ fn (v d!)
-                      hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :x0 v
                       , &unit
                 comp-slider-point (>> states :x1)
@@ -148,7 +148,7 @@
                     :unit 0.1
                     :position $ -> edge-list $ add-path ([] -20 20)
                     :on-change $ fn (v d!)
-                      hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :x1 v
                       , &unit
                 comp-slider-point (>> states :y0)
@@ -161,7 +161,7 @@
                         .unwrap $ last edge-list
                       add-path $ [] -70 -10
                     :on-change $ fn (v d!)
-                      hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :y0 v
                       , &unit
                 comp-slider-point (>> states :y1)
@@ -170,7 +170,7 @@
                     :unit 0.1
                     :position $ add-path position-list $ [] -60 0
                     :on-change $ fn (v d!)
-                      hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :y1 v
                       , &unit
                 comp-slider (>> states :n)
@@ -182,7 +182,7 @@
                     :min 2
                     :title |n
                     :on-change $ fn (v d!)
-                      hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ assoc state :n v
                       , &unit
           :examples $ []
@@ -204,7 +204,7 @@
                           :alpha 0.8
                           :on $ {} $ :click
                             fn (e d!)
-                              hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                              fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
                               request-text! e
                                 {}
                                   :initial $ decode-map-as
@@ -212,7 +212,6 @@
                                     , String
                                   :style $ {} $ :font-family ui/font-code
                                 fn (code)
-                                  hint-fn $ Fn String $ -> Unit
                                   if (blank? code)
                                     d! cursor $ assoc state :funcs $ map
                                       concat
@@ -233,13 +232,12 @@
                 comp-button $ {} (:text |Add)
                   :position $ [] 0 $ * 24 (.len funcs)
                   :on-pointertap $ fn (e d!)
-                    hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                    fn-type $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
                     js/console.log |event e
                     request-text! e
                       {} (:placeholder "|An expression")
                         :style $ {} $ :font-family ui/font-code
                       fn (code)
-                        hint-fn $ Fn String $ -> Unit
                         when-not (blank? code)
                           d! cursor $ assoc state :funcs $ conj (map funcs func->prop) (make-func-prop code)
                         , &unit
@@ -568,7 +566,7 @@
                     typed-function-tree $ {} $ :tree (cirru-quote token)
                     , |unexpected-success
                   fn (message)
-                    hint-fn $ Fn String $ -> String
+                    fn-type $ Fn String $ -> String
                     , message
               :tags $ #{} :saved-tree :unit
             %{} 'TestEntry (:name |rejects-non-text-leaf)
@@ -579,7 +577,7 @@
                       [] $ [] |+ 1
                     , false
                   fn (message)
-                    hint-fn $ Fn String $ -> Bool
+                    fn-type $ Fn String $ -> Bool
                     .includes? message |decode-map-as
               :tags $ #{} :saved-tree :unit
             %{} 'TestEntry (:name |preserves-stored-tree-and-roundtrip)
